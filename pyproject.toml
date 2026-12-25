@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hangman-game-cli"
+version = "1.0.0"
+description = "A clear, easy-to-use, production-ready Hangman CLI game in Python."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hangman = "hangman_game.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hangman_game*"]
+
+[tool.setuptools.package-data]
+hangman_game = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 92
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+packages = ["hangman_game"]
+

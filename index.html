@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Play Hangman, the classic word guessing game.">
+
+    <title>Hangman - Word Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="header">
+            <h1>HANGMAN</h1>
+            <p>Test your vocabulary. Save the stickman!</p>
+        </header>
+
+        <section class="stats">
+            <div class="stat-box">
+                <span>Wins</span>
+                <strong id="wins">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>Losses</span>
+                <strong id="losses">0</strong>
+            </div>
+
+            <div class="stat-box">
+                <span>Attempts Left</span>
+                <strong id="attempts">6</strong>
+            </div>
+        </section>
+
+        <section class="drawing-area">
+            <svg id="hangman" viewBox="0 0 220 220"
+                 role="img"
+                 aria-label="Hangman drawing">
+
+                <line x1="20" y1="205" x2="120" y2="205"
+                      class="gallows"/>
+                <line x1="60" y1="205" x2="60" y2="15"
+                      class="gallows"/>
+                <line x1="60" y1="15" x2="160" y2="15"
+                      class="gallows"/>
+                <line x1="160" y1="15" x2="160" y2="40"
+                      class="gallows"/>
+
+                <circle cx="160" cy="60" r="20"
+                        class="body-part"/>
+
+                <line x1="160" y1="80" x2="160" y2="140"
+                      class="body-part"/>
+
+                <line x1="160" y1="95" x2="130" y2="120"
+                      class="body-part"/>
+
+                <line x1="160" y1="95" x2="190" y2="120"
+                      class="body-part"/>
+
+                <line x1="160" y1="140" x2="135" y2="175"
+                      class="body-part"/>
+
+                <line x1="160" y1="140" x2="185" y2="175"
+                      class="body-part"/>
+
+            </svg>
+        </section>
+
+        <section class="word-section">
+            <p id="category">Category: Technology</p>
+
+            <div id="word" class="word"
+                 aria-label="Hidden word">
+            </div>
+
+            <p id="message" role="status" aria-live="polite">
+                Guess a letter to begin!
+            </p>
+        </section>
+
+        <section class="keyboard" id="keyboard"
+                 aria-label="Letter keyboard">
+        </section>
+
+        <footer class="controls">
+            <button id="newGame" class="new-game">
+                New Game
+            </button>
+        </footer>
+
+    </main>
+
+</body>
+</html>
